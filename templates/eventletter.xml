@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>EventLetter</Name>
+  <Repository>ghcr.io/ts-lu/eventletter:0.10.0</Repository>
+  <Registry>https://ghcr.io/ts-lu/eventletter</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/TS-LU/eventletter/issues</Support>
+  <Project>https://eventletter.org</Project>
+  <ReadMe>https://raw.githubusercontent.com/TS-LU/unraid-templates/main/README.md</ReadMe>
+  <Overview>EventLetter is an open-source web app for clubs and small organisations: newsletters, event invitations with replies, date polls and attendance lists. It is based on Keila. You need a PostgreSQL 17 database (install a PostgreSQL 17 app first and create a database for EventLetter) and an email account with SMTP access.</Overview>
+  <Requires>A PostgreSQL 17 container with an empty database for EventLetter, and an SMTP account.</Requires>
+  <Category>Productivity: Network:Messenger</Category>
+  <WebUI>http://[IP]:[PORT:4000]</WebUI>
+  <Icon>https://raw.githubusercontent.com/TS-LU/unraid-templates/main/icon.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/TS-LU/eventletter/main/docs/images/start.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/TS-LU/eventletter/main/docs/images/event.png</Screenshot>
+  <License>AGPL-3.0</License>
+  <ExtraSearchTerms>newsletter events invitations rsvp poll keila club</ExtraSearchTerms>
+  <Config Name="WebUI Port" Target="4000" Default="4000" Mode="tcp" Description="Port of the web interface." Type="Port" Display="always" Required="true" Mask="false">4000</Config>
+  <Config Name="Uploads" Target="/data/uploads" Default="/mnt/user/appdata/eventletter/uploads" Mode="rw" Description="Uploaded images and files." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/eventletter/uploads</Config>
+  <Config Name="Database URL" Target="DB_URL" Default="" Mode="" Description="PostgreSQL 17 database: postgres://USER:PASSWORD@SERVER-IP:5432/DATABASE" Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Secret key" Target="SECRET_KEY_BASE" Default="" Mode="" Description="At least 64 random characters. Create one in the Unraid terminal with: openssl rand -hex 64 . Keep it, stored data is encrypted with it." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Address" Target="URL_HOST" Default="" Mode="" Description="Name or IP under which you open EventLetter, without http:// and port." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Address scheme" Target="URL_SCHEMA" Default="http" Mode="" Description="http for use in your own network, https behind a reverse proxy." Type="Variable" Display="always" Required="true" Mask="false">http</Config>
+  <Config Name="Address port" Target="URL_PORT" Default="4000" Mode="" Description="Port in the browser address: the WebUI port, or 443 behind a reverse proxy." Type="Variable" Display="always" Required="true" Mask="false">4000</Config>
+  <Config Name="Administrator email" Target="KEILA_USER" Default="" Mode="" Description="Login of the first account." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Administrator password" Target="KEILA_PASSWORD" Default="" Mode="" Description="Password of the first account, at least 10 characters. Used on the first start." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Sender address" Target="MAILER_SMTP_FROM_EMAIL" Default="" Mode="" Description="Sender of system emails such as password resets." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="SMTP server" Target="MAILER_SMTP_HOST" Default="" Mode="" Description="Mail server for system emails." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="SMTP port" Target="MAILER_SMTP_PORT" Default="587" Mode="" Description="Usually 587." Type="Variable" Display="always" Required="true" Mask="false">587</Config>
+  <Config Name="SMTP user" Target="MAILER_SMTP_USER" Default="" Mode="" Description="User name at the mail server." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="SMTP password" Target="MAILER_SMTP_PASSWORD" Default="" Mode="" Description="Password at the mail server." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Disable registration" Target="DISABLE_REGISTRATION" Default="true" Mode="" Description="true: only the administrator creates accounts." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+  <Config Name="Disable update check" Target="DISABLE_UPDATE_CHECK" Default="false" Mode="" Description="true: do not ask for new versions." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+  <Config Name="Upload folder in the container" Target="USER_CONTENT_DIR" Default="/data/uploads" Mode="" Description="Leave as it is. Without it, uploads are lost on an update." Type="Variable" Display="advanced" Required="false" Mask="false">/data/uploads</Config>
+  <Config Name="Further addresses" Target="URL_ADDITIONAL_ORIGINS" Default="" Mode="" Description="Other addresses under which you open EventLetter, comma-separated, for example http://192.168.1.20:4000" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Link salt" Target="HASHID_SALT" Default="" Mode="" Description="Optional own random value for short ids in links. Set it only before the first start and never change it." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+</Container>
