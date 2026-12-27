@@ -14,4 +14,4 @@ Use a reverse proxy with HTTPS before you open EventLetter to the internet. Then
 
 Questions: [GitHub issues](https://github.com/TS-LU/eventletter/issues). Full documentation: [installation guide](https://github.com/TS-LU/eventletter/blob/main/docs/installation.md).
 
-The template installs a fixed EventLetter version (currently 0.10.0). To update, change the version at the end of the repository field.
+The template installs a fixed EventLetter version (currently 0.11.0). To update, change the version at the end of the repository field.
